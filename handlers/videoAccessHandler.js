@@ -1,20 +1,12 @@
-import { log } from "../utils/log.js";
 import path from "path";
+import { log } from "../utils/log.js";
 
 export function videoAccessHandler(req, res) {
-  const startTime = Date.now();
   try {
-    log("Processing video access request");
-    
-    // Send the video content page
+    log("Serving /public/video-content.html");
     res.sendFile(path.join(process.cwd(), "public", "video-content.html"));
-    
-    log(`Request completed in ${Date.now() - startTime}ms`);
-  } catch (error) {
-    log("Error serving video content:", "error", error);
-    res.status(500).send({
-      error: "Failed to serve video content",
-      message: error.message,
-    });
+  } catch (err) {
+    log(`Error: ${err.message}`);
+    res.status(500).json({ error: "Failed to serve premium content" });
   }
 }
